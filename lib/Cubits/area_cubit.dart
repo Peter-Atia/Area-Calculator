@@ -91,7 +91,8 @@ class AreaCubit extends Cubit<AreaStates> {
   void addValue(String value) {
     emit(AreaProcessingState());
     areasCalculatedList.add(double.parse(value));
-    calculateArea();
+    totalAreas += double.parse(value);
+    _calculateChunks();
     emit(AreaSuccessState());
   }
 }
